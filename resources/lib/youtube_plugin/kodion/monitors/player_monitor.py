@@ -445,6 +445,14 @@ class PlayerMonitor(xbmc.Player):
             return
         self.cleanup_threads()
 
+        # Flix trailers are private, unseeked previews. They need no history,
+        # rating or container-refresh worker, whose Stop callback joins can
+        # otherwise delay opening the next title card.
+        if (player_data.get('mdm_trailer') is True
+                and not player_data.get('use_remote_history')
+                and not player_data.get('use_local_history')):
+            return
+
         try:
             self.seek_time = float(player_data.get('seek_time'))
             self.start_time = float(player_data.get('start_time'))

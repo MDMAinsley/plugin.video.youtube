@@ -7,7 +7,7 @@ are retained. This is not affiliated with YouTube or Google.
 ## Baseline and patch
 
 Upstream v7.4.4, commit `922cc0d2b3f2ffbee249d42e69ceaf4d0f34f5c7`.
-Version `7.4.4a+mdm.1` retains the two compatibility changes from the working
+Version `7.4.4a+mdm.2` retains the two compatibility changes from the working
 7.4.4a installation: the Android VR client descriptor and `get_settings()`
 accessor in yt_play. The MDM repair disables reuse-port and closes the local
 HTTP listening socket before handler/thread cleanup, including the early-return
@@ -16,6 +16,10 @@ requests after the service restarts.
 
 References: [upstream issue 1480](https://github.com/anxdpanic/plugin.video.youtube/issues/1480)
 and [proposed fix 1488](https://github.com/anxdpanic/plugin.video.youtube/pull/1488).
+
+Revision 2 skips the playback-history worker only for Flix's valid request marker,
+incognito mode and zero seek/clip offsets. Ordinary YouTube playback and
+history-enabled requests keep the original monitor and cleanup behavior.
 
 ## Installation and updates
 

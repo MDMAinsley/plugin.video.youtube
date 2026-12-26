@@ -75,7 +75,7 @@ class ServerCleanupTests(unittest.TestCase):
     def test_package_identity_and_license(self):
         addon=ET.parse(ROOT/'addon.xml').getroot()
         self.assertEqual(addon.get('id'),'plugin.video.youtube')
-        self.assertEqual(addon.get('version'),'7.4.4a+mdm.1')
+        self.assertEqual(addon.get('version'),'7.4.4a+mdm.2')
         self.assertIn('MDM Patched',addon.get('name'))
         self.assertTrue((ROOT/'LICENSES/GPL-2.0-only').is_file())
         self.assertEqual(addon.findtext('./extension[@point="xbmc.addon.metadata"]/source'),'https://github.com/MDMAinsley/plugin.video.youtube')

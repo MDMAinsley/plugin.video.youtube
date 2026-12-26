@@ -50,6 +50,14 @@ from ...kodion.utils.datetime import datetime_to_since
 from ...kodion.utils.redact import redact_params
 
 
+def _is_mdm_trailer(params, incognito, seek_time, start_time, end_time):
+    request = params.get('mdm_request')
+    return bool(incognito and isinstance(request, string_type)
+                and len(request) == 32
+                and all(char in '0123456789abcdef' for char in request)
+                and not (seek_time or start_time or end_time))
+
+
 def _play_stream(provider, context):
     ui = context.get_ui()
     params = context.get_params()
@@ -196,7 +204,8 @@ def _play_stream(provider, context):
         'start_time': start_time,
         'end_time': end_time,
         'clip': params.get('clip', False),
-        'refresh_only': screensaver
+        'refresh_only': screensaver,
+        'mdm_trailer': _is_mdm_trailer(params, incognito, seek_time, start_time, end_time),
     }
 
     ui.set_property(PLAYER_DATA,
